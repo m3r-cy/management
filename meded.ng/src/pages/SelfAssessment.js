@@ -486,126 +486,135 @@ function SelfAssessment() {
           </div>
         </div>
 
-        {/* Questions */}
+        {/* Quiz Container Div */}
         <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '20px',
+          background: 'white',
+          borderRadius: '15px',
+          padding: '30px',
+          boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
+          border: '1px solid rgba(0,0,0,0.1)',
           marginBottom: '40px'
         }}>
-          {quiz.questions.map((q) => {
-            const key = `${currentQuiz}-${q.id}`;
-            const userAnswer = answers[key];
-            const isCorrect = feedback[key];
-            
-            return (
-              <div key={q.id} style={{
-                background: 'white',
-                borderRadius: '12px',
-                padding: '20px',
-                boxShadow: '0 6px 15px rgba(0,0,0,0.1)',
-                border: '1px solid rgba(0,0,0,0.1)'
-              }}>
-                <h3 style={{ 
-                  marginBottom: '15px',
-                  fontSize: '1.2rem',
-                  color: '#0d6efd',
-                  fontWeight: '600'
-                }}>
-                  {q.id}. {q.q}
-                </h3>
-                
-                <div style={{ 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  gap: '10px' 
-                }}>
-                  {q.options.map((opt, i) => {
-                    let buttonStyle = {
-                      padding: '12px 15px',
-                      borderRadius: '8px',
-                      border: '1px solid #ddd',
-                      background: 'white',
-                      textAlign: 'left',
-                      cursor: userAnswer !== undefined ? 'not-allowed' : 'pointer',
-                      transition: 'all 0.3s',
-                      fontSize: '0.95rem',
-                      fontWeight: '500'
-                    };
-                    
-                    // Style based on answer state
-                    if (userAnswer === i) {
-                      if (isCorrect) {
-                        buttonStyle.background = '#d0ebff';
-                        buttonStyle.borderColor = '#0d6efd';
-                        buttonStyle.fontWeight = '600';
-                      } else {
-                        buttonStyle.background = '#ffe6e6';
-                        buttonStyle.borderColor = '#ff5c5c';
-                        buttonStyle.fontWeight = '600';
-                      }
-                    }
-                    
-                    return (
-                      <button
-                        key={i}
-                        onClick={() => handleAnswer(q.id, i)}
-                        disabled={userAnswer !== undefined}
-                        style={buttonStyle}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
-                </div>
-                
-                {/* Feedback */}
-                {userAnswer !== undefined && (
-                  <div style={{
-                    marginTop: '12px',
-                    padding: '12px',
-                    borderRadius: '8px',
-                    background: isCorrect ? '#d0ebff' : '#ffe6e6',
-                    border: `2px solid ${isCorrect ? '#0d6efd' : '#ff5c5c'}`,
-                    color: isCorrect ? '#0d6efd' : '#ff5c5c',
-                    fontWeight: '600',
-                    fontSize: '0.9rem'
-                  }}>
-                    {isCorrect ? '✅ Correct!' : '❌ Incorrect.'}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Submit Button */}
-        {!showResults && allAnswered && (
-          <div style={{ 
-            textAlign: 'center', 
-            marginBottom: '40px' 
+          {/* Questions */}
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '20px'
           }}>
-            <button
-              onClick={handleSubmitQuiz}
-              style={{
-                background: '#0d6efd',
-                color: 'white',
-                border: 'none',
-                padding: '15px 30px',
-                borderRadius: '10px',
-                fontSize: '1.1rem',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'all 0.3s',
-                boxShadow: '0 6px 15px rgba(13, 110, 253, 0.3)'
-              }}
-              onMouseOver={(e) => e.target.style.background = '#0056b3'}
-              onMouseOut={(e) => e.target.style.background = '#0d6efd'}
-            >
-              See Results
-            </button>
+            {quiz.questions.map((q) => {
+              const key = `${currentQuiz}-${q.id}`;
+              const userAnswer = answers[key];
+              const isCorrect = feedback[key];
+              
+              return (
+                <div key={q.id} style={{
+                  background: 'white',
+                  borderRadius: '12px',
+                  padding: '20px',
+                  boxShadow: '0 6px 15px rgba(0,0,0,0.1)',
+                  border: '1px solid rgba(0,0,0,0.1)'
+                }}>
+                  <h3 style={{ 
+                    marginBottom: '15px',
+                    fontSize: '1.2rem',
+                    color: '#0d6efd',
+                    fontWeight: '600'
+                  }}>
+                    {q.id}. {q.q}
+                  </h3>
+                  
+                  <div style={{ 
+                    display: 'flex', 
+                    flexDirection: 'column', 
+                    gap: '10px' 
+                  }}>
+                    {q.options.map((opt, i) => {
+                      let buttonStyle = {
+                        padding: '12px 15px',
+                        borderRadius: '8px',
+                        border: '1px solid #ddd',
+                        background: 'white',
+                        textAlign: 'left',
+                        cursor: userAnswer !== undefined ? 'not-allowed' : 'pointer',
+                        transition: 'all 0.3s',
+                        fontSize: '0.95rem',
+                        fontWeight: '500'
+                      };
+                      
+                      // Style based on answer state
+                      if (userAnswer === i) {
+                        if (isCorrect) {
+                          buttonStyle.background = '#d0ebff';
+                          buttonStyle.borderColor = '#0d6efd';
+                          buttonStyle.fontWeight = '600';
+                        } else {
+                          buttonStyle.background = '#ffe6e6';
+                          buttonStyle.borderColor = '#ff5c5c';
+                          buttonStyle.fontWeight = '600';
+                        }
+                      }
+                      
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => handleAnswer(q.id, i)}
+                          disabled={userAnswer !== undefined}
+                          style={buttonStyle}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  
+                  {/* Feedback */}
+                  {userAnswer !== undefined && (
+                    <div style={{
+                      marginTop: '12px',
+                      padding: '12px',
+                      borderRadius: '8px',
+                      background: isCorrect ? '#d0ebff' : '#ffe6e6',
+                      border: `2px solid ${isCorrect ? '#0d6efd' : '#ff5c5c'}`,
+                      color: isCorrect ? '#0d6efd' : '#ff5c5c',
+                      fontWeight: '600',
+                      fontSize: '0.9rem'
+                    }}>
+                      {isCorrect ? '✅ Correct!' : '❌ Incorrect.'}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
-        )}
+
+          {/* Submit Button */}
+          {!showResults && allAnswered && (
+            <div style={{ 
+              textAlign: 'center', 
+              marginTop: '30px'
+            }}>
+              <button
+                onClick={handleSubmitQuiz}
+                style={{
+                  background: '#0d6efd',
+                  color: 'white',
+                  border: 'none',
+                  padding: '15px 30px',
+                  borderRadius: '10px',
+                  fontSize: '1.1rem',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  transition: 'all 0.3s',
+                  boxShadow: '0 6px 15px rgba(13, 110, 253, 0.3)'
+                }}
+                onMouseOver={(e) => e.target.style.background = '#0056b3'}
+                onMouseOut={(e) => e.target.style.background = '#0d6efd'}
+              >
+                See Results
+              </button>
+            </div>
+          )}
+        </div>
 
         {/* Results Screen */}
         {showResults && (
